@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: stellar-anil-2e8ab0b7bf-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-074ab1-coll-75614def17ad4d9bb2be1658397f469c/ # e.g. /infallible-naveen-... stellar-anil-2e8ab0b7bf/
+  scaleTargetRef:
+    name: stellar-anil-2e8ab0b7bf-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: stellar-anil-2e8ab0b7bf-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

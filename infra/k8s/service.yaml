@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stellar-anil-2e8ab0b7bf-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: stellar-anil-2e8ab0b7bf
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
